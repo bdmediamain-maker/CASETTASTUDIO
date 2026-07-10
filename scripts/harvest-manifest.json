@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "casa-la",
+    "found": 15,
+    "expected": 15,
+    "ok": 15
+  },
+  {
+    "slug": "casa-pe",
+    "found": 10,
+    "expected": 10,
+    "ok": 10
+  },
+  {
+    "slug": "casa-in-crescita",
+    "found": 8,
+    "expected": 8,
+    "ok": 8
+  },
+  {
+    "slug": "shop-store-megastore",
+    "found": 8,
+    "expected": 9,
+    "ok": 8
+  },
+  {
+    "slug": "casa-4m",
+    "found": 12,
+    "expected": 12,
+    "ok": 12
+  },
+  {
+    "slug": "casa-zeno",
+    "found": 8,
+    "expected": 8,
+    "ok": 8
+  },
+  {
+    "slug": "ristorante-gran-can",
+    "found": 4,
+    "expected": 5,
+    "ok": 4
+  },
+  {
+    "slug": "casa-va",
+    "found": 11,
+    "expected": 11,
+    "ok": 11
+  },
+  {
+    "slug": "casa-del-gentiluomo",
+    "found": 6,
+    "expected": 7,
+    "ok": 6
+  },
+  {
+    "slug": "casette-fronte-lago",
+    "found": 2,
+    "expected": 2,
+    "ok": 2
+  },
+  {
+    "slug": "casa-a2",
+    "found": 11,
+    "expected": 12,
+    "ok": 11
+  },
+  {
+    "slug": "scuola-dell-infanzia-vr",
+    "found": 8,
+    "expected": 8,
+    "ok": 8
+  },
+  {
+    "slug": "calzedonia-office-moscow",
+    "found": 6,
+    "expected": 7,
+    "ok": 6
+  },
+  {
+    "slug": "casa-marchetto",
+    "found": 5,
+    "expected": 5,
+    "ok": 5
+  },
+  {
+    "slug": "centro-pastorale-vr",
+    "found": 5,
+    "expected": 5,
+    "ok": 5
+  },
+  {
+    "slug": "casa-a1",
+    "found": 9,
+    "expected": 10,
+    "ok": 9
+  },
+  {
+    "slug": "casa-tb",
+    "found": 17,
+    "expected": 17,
+    "ok": 17
+  },
+  {
+    "slug": "casine-con-bottega",
+    "found": 9,
+    "expected": 10,
+    "ok": 9
+  },
+  {
+    "slug": "ongarine-caffe",
+    "found": 5,
+    "expected": 5,
+    "ok": 5
+  },
+  {
+    "slug": "toelettatura-deltaplano",
+    "found": 10,
+    "expected": 10,
+    "ok": 10
+  },
+  {
+    "slug": "casa-occhi-blu",
+    "found": 8,
+    "expected": 9,
+    "ok": 8
+  },
+  {
+    "slug": "casa-p",
+    "found": 10,
+    "expected": 10,
+    "ok": 10
+  }
+]

@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* Font self-hosted (@fontsource) — importati in BaseLayout via JS side, qui i family stack */
+
+/* ===========================================================================
+   DESIGN SYSTEM — token brief §2 (Tailwind 4 CSS-first @theme)
+   =========================================================================== */
+@theme {
+  /* Palette */
+  --color-navy: #171e19;
+  --color-sage: #b7c6c2;
+  --color-white: #ffffff;
+  --color-taupe: #9f8d8b;
+  --color-beige: #d7c5b2;
+  --color-cyan: #d5f4f9;
+  --color-soft-blue: #bbe2f5;
+  --color-charcoal: #302b2f;
+  --color-gray-50: #fafafa;
+
+  /* Tipografia */
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", "Inter", system-ui, sans-serif;
+
+  /* Easing firma */
+  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Breakpoint (default Tailwind, espliciti per chiarezza) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* ===========================================================================
+   BASE
+   =========================================================================== */
+@layer base {
+  :root {
+    --container-max: 1440px;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis gestisce lo smooth-scroll; disattiva quello nativo quando attivo */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Cursor firma globale */
+    cursor: crosshair;
+    overflow-x: hidden;
+  }
+
+  a,
+  button {
+    cursor: crosshair;
+  }
+
+  /* Nessun underline di default sui link — quelli decorativi ripristinano
+     con la utility `.underline` di Tailwind, che vince per specificity. */
+  a {
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-navy);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+}
+
+/* ===========================================================================
+   UTILITY FIRMA
+   =========================================================================== */
+@layer utilities {
+  /* Display font helper — Anton uppercase tracking stretto lh compresso */
+  .font-display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+    font-weight: 400;
+  }
+
+  /* Hero: scala col minore tra vw e vh — le due righe stanno in 1 schermata */
+  .text-hero {
+    font-size: clamp(3rem, min(14vw, 26vh), 13rem);
+    line-height: 0.92;
+  }
+  .text-hero > .block + .block {
+    margin-top: 0.06em;
+  }
+
+  /* Display titoli sezione grandi */
+  .text-display {
+    font-size: clamp(3.5rem, 9vw, 9rem);
+    line-height: 0.88;
+  }
+
+  /* Outline stroke sage, fill trasparente */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2.5px var(--color-sage);
+    text-stroke: 2.5px var(--color-sage);
+  }
+
+  /* Overline/label */
+  .overline {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+
+  /* Duotone per foto atmosferiche (hero/featured) */
+  .duotone {
+    filter: grayscale(1) contrast(1.05) brightness(0.85);
+    mix-blend-mode: luminosity;
+  }
+  .duotone-wrap {
+    background-color: var(--color-navy);
+  }
+
+  /* Hairline — disattivate su richiesta: nessuna linea sopra/sotto scritte */
+  .hairline-b,
+  .hairline-t {
+    border: none;
+  }
+
+  /* Container */
+  .container-site {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-site {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Reveal iniziale (GSAP toglie .is-hidden animando) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ===========================================================================
+   MOTION — orb float + reduced motion
+   =========================================================================== */
+.orb {
+  position: absolute;
+  width: 384px;
+  height: 384px;
+  border-radius: 9999px;
+  filter: blur(120px);
+  opacity: 0.2;
+  pointer-events: none;
+  will-change: transform;
+  animation: orb-float 6s ease-in-out infinite;
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.bounce-y {
+  animation: bounce-y 1.8s ease-in-out infinite;
+}
+@keyframes bounce-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

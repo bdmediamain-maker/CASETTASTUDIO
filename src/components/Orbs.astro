@@ -1,0 +1,41 @@
+---
+/** Orb ambientali decorativi (§5 brief). 2-3 per sezione dark. */
+export interface Props {
+  variant?: "hero" | "soft" | "duo";
+}
+const { variant = "duo" } = Astro.props;
+---
+
+{
+  variant === "hero" && (
+    <>
+      <div class="orb bg-sage" style="top:12%; left:8%;" aria-hidden="true" />
+      <div
+        class="orb bg-soft-blue"
+        style="bottom:14%; right:10%; animation-delay:-3s;"
+        aria-hidden="true"
+      />
+    </>
+  )
+}
+{
+  variant === "soft" && (
+    <div
+      class="orb bg-cyan"
+      style="top:20%; right:-6%; animation-delay:-2s;"
+      aria-hidden="true"
+    />
+  )
+}
+{
+  variant === "duo" && (
+    <>
+      <div class="orb bg-sage" style="top:-4%; right:6%;" aria-hidden="true" />
+      <div
+        class="orb bg-soft-blue"
+        style="bottom:-6%; left:4%; animation-delay:-3s;"
+        aria-hidden="true"
+      />
+    </>
+  )
+}

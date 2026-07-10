@@ -1,0 +1,96 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { projectsByOrder, categoryCounts, projects } from "@/data/projects";
+
+const total = projects.length;
+const filters = [
+  { key: "tutti", label: "Tutti", count: total },
+  { key: "vita", label: "Vita", count: categoryCounts.vita },
+  { key: "lavoro", label: "Lavoro", count: categoryCounts.lavoro },
+  { key: "svago", label: "Svago", count: categoryCounts.svago },
+];
+---
+
+<BaseLayout
+  title="Progetti"
+  description="Il portfolio di Casettastudio: 22 progetti tra architettura residenziale a Verona, retail design internazionale e interventi tecnici. Spazi per la vita, il lavoro e lo svago."
+>
+  <!-- hero corto -->
+  <section class="bg-navy px-0 pt-40 pb-16">
+    <div class="container-site">
+      <p class="overline mb-6 text-taupe">{total} progetti</p>
+      <h1 class="font-display text-display text-white">Progetti</h1>
+    </div>
+  </section>
+
+  <!-- filtro -->
+  <section class="bg-white py-12 text-navy">
+    <div class="container-site">
+      <div class="flex flex-wrap gap-3" role="tablist" aria-label="Filtro categorie">
+        {
+          filters.map((f) => (
+            <button
+              type="button"
+              data-filter={f.key}
+              class="overline border border-navy/20 px-5 py-2 text-navy transition-colors duration-300 hover:bg-navy hover:text-white data-[active]:bg-navy data-[active]:text-white"
+            >
+              {f.label} · {f.count}
+            </button>
+          ))
+        }
+      </div>
+
+      <div
+        class="mt-12 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2"
+        data-grid
+      >
+        {
+          projectsByOrder.map((project, i) => {
+            // hover variant per categoria: rende visibile a colpo d'occhio la tassonomia
+            const variantByCat = {
+              vita: "zoom",
+              lavoro: "reveal",
+              svago: "pan",
+            } as const;
+            return (
+              <div data-card data-category={project.category}>
+                <ProjectCard
+                  project={project}
+                  offset={i % 2 === 1}
+                  hover={variantByCat[project.category]}
+                />
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-card]");
+
+  function apply(cat: string) {
+    buttons.forEach((b) =>
+      b.toggleAttribute("active", b.dataset.filter === cat),
+    );
+    cards.forEach((c) => {
+      const show = cat === "tutti" || c.dataset.category === cat;
+      c.style.display = show ? "" : "none";
+    });
+    const url = new URL(window.location.href);
+    if (cat === "tutti") url.searchParams.delete("cat");
+    else url.searchParams.set("cat", cat);
+    history.replaceState(null, "", url);
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => apply(b.dataset.filter!)),
+  );
+
+  const initial = new URL(window.location.href).searchParams.get("cat");
+  apply(initial && ["vita", "lavoro", "svago"].includes(initial) ? initial : "tutti");
+</script>

@@ -1,0 +1,121 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "@/data/projects";
+import { categoryLabels } from "@/data/projects";
+import { getProjectMedia } from "@/lib/assets";
+
+/**
+ * ProjectCard con 3 varianti hover — distribuite a rotazione dalle pagine
+ * chiamanti per differenziare visivamente le griglie senza cambiare struttura.
+ *
+ * - `zoom`   (default): scale immagine + grayscale→colore + overlay "VIEW"
+ * - `pan`    : pan orizzontale immagine, freccia label "VEDI →" che appare in basso
+ * - `reveal` : card sale, tenda navy scende dall'alto, bordo sage
+ */
+export type HoverVariant = "zoom" | "pan" | "reveal";
+
+export interface Props {
+  project: Project;
+  offset?: boolean;
+  eager?: boolean;
+  hover?: HoverVariant;
+}
+
+const { project, offset = false, eager = false, hover = "zoom" } = Astro.props;
+const media = getProjectMedia(project.slug);
+const cover = media.intro ?? media.gallery[0];
+const alt = `${project.title} — ${project.meta.tipo}, ${project.meta.luogo}`;
+
+const imgBase =
+  "reveal-item h-full w-full object-cover grayscale transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0";
+const imgByVariant: Record<HoverVariant, string> = {
+  zoom: "group-hover:scale-110",
+  pan: "scale-[1.06] group-hover:-translate-x-[3%] group-hover:scale-[1.12]",
+  reveal: "group-hover:scale-[1.04]",
+};
+
+const cardTransition =
+  "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
+const cardTranslate =
+  hover === "reveal" ? "group-hover:-translate-y-2" : "";
+---
+
+<a
+  href={`/progetti/${project.slug}`}
+  class:list={["group block", offset && "md:mt-16", cardTransition, cardTranslate]}
+  data-reveal-group
+>
+  <div
+    class:list={[
+      "relative overflow-hidden bg-navy",
+      hover === "reveal" &&
+        "outline outline-1 outline-transparent transition-[outline-color] duration-500 group-hover:outline-sage",
+    ]}
+    style="aspect-ratio:4/5;"
+  >
+    {
+      cover ? (
+        <Image
+          src={cover}
+          alt={alt}
+          widths={[480, 768, 1024]}
+          sizes="(max-width: 768px) 100vw, 45vw"
+          loading={eager ? "eager" : "lazy"}
+          class:list={[imgBase, imgByVariant[hover]]}
+        />
+      ) : (
+        <div class="reveal-item flex h-full w-full items-center justify-center border border-white/10">
+          <span class="font-display text-4xl text-white/15">{project.title}</span>
+        </div>
+      )
+    }
+
+    {
+      hover === "zoom" && (
+        <div class="absolute inset-0 flex items-center justify-center bg-navy/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+          <span class="flex h-24 w-24 items-center justify-center rounded-full bg-white font-display text-sm tracking-[0.2em] text-navy">
+            VIEW
+          </span>
+        </div>
+      )
+    }
+
+    {
+      hover === "pan" && (
+        <>
+          <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          <span class="overline pointer-events-none absolute bottom-6 left-6 flex items-center gap-3 text-white opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-0 group-hover:opacity-100 translate-x-[-16px]">
+            Vedi
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </>
+      )
+    }
+
+    {
+      hover === "reveal" && (
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-full bg-navy/70 mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full" />
+      )
+    }
+  </div>
+
+  <div class="mt-4 flex items-baseline justify-between gap-4">
+    <h3
+      class:list={[
+        "font-display text-2xl text-white transition-all duration-500 md:text-3xl",
+        hover === "pan" && "group-hover:translate-x-2",
+        hover === "reveal" && "group-hover:text-sage",
+      ]}
+    >
+      {project.title}
+    </h3>
+    <span class="overline shrink-0 text-taupe">
+      {categoryLabels[project.category]}
+    </span>
+  </div>
+  <p class="mt-1 text-sm text-taupe">
+    {project.meta.luogo}{project.meta.anno ? ` · ${project.meta.anno}` : ""}
+  </p>
+</a>

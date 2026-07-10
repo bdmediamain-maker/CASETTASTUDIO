@@ -1,0 +1,25 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/data/site";
+---
+
+<BaseLayout title="Privacy Policy" noindex>
+  <section class="bg-navy pt-40 pb-24">
+    <div class="container-site max-w-3xl">
+      <h1 class="font-display text-5xl text-white md:text-7xl">Privacy Policy</h1>
+      <div class="mt-10 space-y-6 leading-relaxed text-taupe">
+        <p class="border border-beige/30 p-5 text-beige">
+          <strong>[SERVE CONTENUTO]</strong> — Testo dell'informativa privacy da
+          fornire a cura del cliente / consulente (Reg. UE 2016/679 GDPR).
+          Nessun testo legale viene inventato.
+        </p>
+        <p>Titolare del trattamento:</p>
+        <address class="not-italic text-white/90">
+          {site.name}<br />
+          {site.address.street} · {site.address.zip} {site.address.city}<br />
+          {site.email}
+        </address>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

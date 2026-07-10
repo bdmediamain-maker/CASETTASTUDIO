@@ -1,0 +1,22 @@
+---
+export interface Props {
+  items: string[];
+  class?: string;
+}
+const { items, class: className = "" } = Astro.props;
+---
+
+<ul class:list={["group/list", className]} data-reveal-group>
+  {
+    items.map((item) => (
+      <li class="reveal-item group/item flex items-center gap-5 py-4">
+        <span
+          class="block h-px w-10 shrink-0 origin-left bg-current transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/list:opacity-40 group-hover/item:!w-20 group-hover/item:!opacity-100"
+        />
+        <span class="text-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/item:translate-x-2 md:text-xl">
+          {item}
+        </span>
+      </li>
+    ))
+  }
+</ul>

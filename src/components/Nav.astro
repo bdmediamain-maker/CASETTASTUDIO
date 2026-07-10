@@ -1,0 +1,98 @@
+---
+import { site, nav } from "@/data/site";
+---
+
+<header
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-50 mix-blend-difference"
+  data-nav
+>
+  <div class="container-site flex items-center justify-between py-6 md:py-8">
+    <a
+      href="/"
+      class="font-display text-xl tracking-[0.15em] text-white md:text-2xl"
+      aria-label={`${site.name} — Home`}
+    >
+      CASETTASTUDIO
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Principale">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="overline text-white transition-opacity hover:opacity-60"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contatti"
+        class="overline border border-white px-5 py-2 text-white transition-colors duration-500 hover:bg-white hover:text-navy"
+        style="mix-blend-mode: normal;"
+      >
+        Contattaci
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="md:hidden"
+      data-menu-toggle
+      aria-label="Apri menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="overline text-white">Menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- Overlay mobile full-screen navy -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 hidden flex-col bg-navy px-6 pt-28 pb-12"
+  data-mobile-menu
+>
+  <nav class="flex flex-1 flex-col justify-center gap-2" aria-label="Mobile">
+    {
+      nav.map((item) => (
+        <a
+          href={item.href}
+          class="font-display text-6xl text-white transition-colors hover:text-sage"
+          data-menu-link
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <a
+    href="/contatti"
+    class="overline mt-auto inline-block border border-sage px-6 py-3 text-sage"
+    data-menu-link
+  >
+    Contattaci
+  </a>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-menu-link]");
+
+  function setOpen(open: boolean) {
+    if (!menu || !toggle) return;
+    menu.classList.toggle("hidden", !open);
+    menu.classList.toggle("flex", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.querySelector("span")!.textContent = open ? "Chiudi" : "Menu";
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  }
+
+  toggle?.addEventListener("click", () =>
+    setOpen(menu?.classList.contains("hidden") ?? true),
+  );
+  links.forEach((l) => l.addEventListener("click", () => setOpen(false)));
+</script>

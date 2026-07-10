@@ -1,0 +1,23 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/data/site";
+---
+
+<BaseLayout title="Note legali" noindex>
+  <section class="bg-navy pt-40 pb-24">
+    <div class="container-site max-w-3xl">
+      <h1 class="font-display text-5xl text-white md:text-7xl">Note legali</h1>
+      <div class="mt-10 space-y-6 leading-relaxed text-taupe">
+        <p class="border border-beige/30 p-5 text-beige">
+          <strong>[SERVE CONTENUTO]</strong> — Dati societari completi (P.IVA,
+          iscrizioni Albo, ecc.) e note legali da fornire a cura del cliente.
+        </p>
+        <address class="not-italic text-white/90">
+          {site.name}<br />
+          {site.address.street} · {site.address.zip} {site.address.city}<br />
+          {site.phone} · {site.email}
+        </address>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

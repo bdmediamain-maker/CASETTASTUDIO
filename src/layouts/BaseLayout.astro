@@ -1,0 +1,149 @@
+---
+import "@fontsource/anton";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@/styles/global.css";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import { site } from "@/data/site";
+
+export interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  /** rimuove il padding-top di default (per hero full-bleed sotto la nav) */
+  fullBleed?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  ogImage = "/og-default.jpg",
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const pageTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  email: site.email,
+  telephone: site.phone,
+  image: new URL(ogImage, site.url).href,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    postalCode: site.address.zip,
+    addressLocality: site.address.city,
+    addressCountry: site.address.country,
+  },
+  sameAs: [site.instagram.url],
+  areaServed: "Verona",
+};
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, site.url).href} />
+    <meta property="og:locale" content="it_IT" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#171e19" />
+    <set:html
+      set:html={`<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`}
+    />
+  </head>
+  <body>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Smooth scroll (Lenis) + reveal (GSAP) -->
+    <script>
+      import Lenis from "lenis";
+      import { gsap } from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (!reduce) {
+        const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // Scroll reveal firma: translateY(10px)+opacity, 1000ms, stagger figli
+      const reveals = gsap.utils.toArray<HTMLElement>(".reveal");
+      reveals.forEach((el) => {
+        if (reduce) {
+          el.style.opacity = "1";
+          el.style.transform = "none";
+          return;
+        }
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            once: true,
+          },
+        });
+      });
+
+      // Stagger sui gruppi marcati [data-reveal-group] (figli .reveal-item)
+      gsap.utils
+        .toArray<HTMLElement>("[data-reveal-group]")
+        .forEach((group) => {
+          const items = group.querySelectorAll<HTMLElement>(".reveal-item");
+          if (reduce) {
+            items.forEach((i) => {
+              i.style.opacity = "1";
+              i.style.transform = "none";
+            });
+            return;
+          }
+          gsap.fromTo(
+            items,
+            { opacity: 0, y: 10 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              ease: "power3.out",
+              stagger: 0.08,
+              scrollTrigger: { trigger: group, start: "top 80%", once: true },
+            },
+          );
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+---
+import { site, nav } from "@/data/site";
+const year = 2026; // build statica — anno fisso (no Date runtime)
+---
+
+<footer class="relative overflow-hidden bg-navy pt-24 pb-10 md:pt-40">
+  <!-- orb ambientale -->
+  <div class="orb bg-sage" style="left:-8%; bottom:10%;"></div>
+
+  <div class="container-site relative">
+    <a
+      href="/contatti"
+      class="reveal font-display text-display block text-white transition-colors hover:text-sage"
+    >
+      Parliamone.
+    </a>
+
+    <a
+      href={`mailto:${site.email}`}
+      class="mt-8 inline-block text-3xl text-sage underline decoration-1 underline-offset-8 md:text-4xl"
+    >
+      {site.email}
+    </a>
+
+    <div
+      class="mt-20 grid grid-cols-1 gap-10 pt-10 md:grid-cols-3"
+    >
+      <div>
+        <p class="overline mb-4 text-taupe">Studio</p>
+        <address class="text-white/80 not-italic leading-relaxed">
+          {site.name}<br />
+          {site.address.street}<br />
+          {site.address.zip} {site.address.city}<br />
+          <a href={`tel:${site.phoneHref}`} class="hover:text-sage">{site.phone}</a>
+        </address>
+      </div>
+
+      <div>
+        <p class="overline mb-4 text-taupe">Social</p>
+        <a
+          href={site.instagram.url}
+          target="_blank"
+          rel="noopener"
+          class="text-white/80 hover:text-sage"
+        >
+          Instagram · {site.instagram.handle}
+        </a>
+      </div>
+
+      <div>
+        <p class="overline mb-4 text-taupe">Naviga</p>
+        <ul class="space-y-2">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} class="text-white/80 hover:text-sage">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 pt-6 md:flex-row md:items-center md:justify-between"
+    >
+      <p class="overline text-taupe">© {year} {site.name}</p>
+      <p class="overline text-taupe">
+        <a href="/privacy" class="hover:text-sage">Privacy</a> ·
+        <a href="/note-legali" class="hover:text-sage">Note legali</a>
+      </p>
+    </div>
+  </div>
+</footer>

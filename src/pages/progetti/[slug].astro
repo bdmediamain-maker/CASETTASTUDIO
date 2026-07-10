@@ -1,0 +1,150 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Figure from "@/components/Figure.astro";
+import Gallery from "@/components/Gallery.astro";
+import ArrowLink from "@/components/ArrowLink.astro";
+import { projects, projectsByOrder, categoryLabels } from "@/data/projects";
+import { getProjectMedia } from "@/lib/assets";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const media = getProjectMedia(project.slug);
+const idx = projectsByOrder.findIndex((p) => p.slug === project.slug);
+const prev = projectsByOrder[(idx - 1 + projectsByOrder.length) % projectsByOrder.length];
+const next = projectsByOrder[(idx + 1) % projectsByOrder.length];
+
+// righe metadati (solo campi presenti)
+const metaRows = [
+  ["Tipo", project.meta.tipo],
+  ["Luogo", project.meta.luogo],
+  ["Cliente", project.meta.cliente],
+  ["Anno", project.meta.anno],
+  ["Ruolo", project.meta.ruolo],
+  ["Stato", project.meta.stato],
+].filter(([, v]) => Boolean(v)) as [string, string][];
+
+const metaDesc = `${project.title} — ${project.meta.tipo} a ${project.meta.luogo}. Progetto di Casettastudio${project.meta.cliente ? `, ${project.meta.cliente}` : ""}.`;
+---
+
+<BaseLayout title={project.title} description={metaDesc}>
+  <!-- HERO -->
+  <section class="bg-navy pt-40 pb-16">
+    <div class="container-site">
+      <p class="overline mb-6 text-sage">{categoryLabels[project.category]}</p>
+      {project.subtitle && (
+        <p class="overline mb-4 text-taupe">{project.subtitle}</p>
+      )}
+      <h1 class="font-display text-display text-white">{project.title}</h1>
+
+      <dl class="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 pt-8 md:grid-cols-3 lg:grid-cols-6">
+        {
+          metaRows.map(([k, v]) => (
+            <div>
+              <dt class="overline text-taupe">{k}</dt>
+              <dd class="mt-2 text-white/90">{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {
+        project.meta.credit && (
+          <p class="mt-6 overline text-taupe">{project.meta.credit}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- INTRO FEATURED -->
+  <section class="relative overflow-hidden bg-navy pb-24">
+    <div class="container-site">
+      <div class="relative">
+        <div
+          class="absolute -left-6 -top-6 hidden h-full w-full bg-cyan/20 md:block"
+          aria-hidden="true"
+        ></div>
+        <Figure
+          src={media.intro ?? media.gallery[0]}
+          alt={`${project.title} — immagine principale`}
+          ratio="16/9"
+          duotone
+          loading="eager"
+          class="relative z-10"
+          placeholderLabel={project.title}
+          sizes="(max-width: 1440px) 100vw, 1440px"
+          widths={[768, 1024, 1440, 1920]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY (dove presente) -->
+  {
+    project.body && (
+      <section class="bg-navy pb-24">
+        <div class="container-site max-w-3xl">
+          <p class="reveal text-xl leading-relaxed text-white/90 md:text-2xl">
+            {project.body}
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- GALLERY (colore) -->
+  <section class="bg-white py-24 text-navy">
+    <div class="container-site">
+      <p class="overline mb-10 text-taupe">Galleria</p>
+      <Gallery
+        images={media.gallery}
+        alt={project.title}
+        expected={project.galleryCount}
+      />
+    </div>
+  </section>
+
+  <!-- DAL CANTIERE (solo schede con cantiere) -->
+  {
+    (media.cantiere.length > 0 || project.cantiereCount > 0) && (
+      <section class="bg-charcoal py-24 text-white">
+        <div class="container-site">
+          <h2 class="font-display text-4xl md:text-6xl">Dal cantiere</h2>
+          <p class="overline mt-4 text-taupe">
+            {project.cantiereCount} scatti · aggiornamenti dal cantiere
+          </p>
+          <div class="mt-12">
+            <Gallery
+              images={media.cantiere}
+              alt={`${project.title} — cantiere`}
+              expected={project.cantiereCount}
+            />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- NAV PROGETTO -->
+  <section class="bg-navy py-16">
+    <div
+      class="container-site flex items-center justify-between gap-6 pt-10"
+    >
+      <a href={`/progetti/${prev.slug}`} class="group flex items-center gap-3 text-white">
+        <span class="transition-transform duration-500 group-hover:-translate-x-1">←</span>
+        <span class="overline text-taupe group-hover:text-white">{prev.title}</span>
+      </a>
+      <a href="/progetti" class="overline text-sage hover:text-white">
+        Tutti i progetti
+      </a>
+      <a href={`/progetti/${next.slug}`} class="group flex items-center gap-3 text-white">
+        <span class="overline text-taupe group-hover:text-white">{next.title}</span>
+        <span class="transition-transform duration-500 group-hover:translate-x-1">→</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

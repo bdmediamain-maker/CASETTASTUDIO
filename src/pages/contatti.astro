@@ -1,0 +1,164 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Orbs from "@/components/Orbs.astro";
+import { site, FORMSPREE_ENDPOINT } from "@/data/site";
+---
+
+<BaseLayout
+  title="Contatti"
+  description="Contatta Casettastudio, studio di architettura e ingegneria a Verona. Via Don Giacomo Trevisani 80D · +39 351 5620343 · domus@casettastudio.it"
+>
+  <section class="relative overflow-hidden bg-navy pt-40 pb-24 md:pb-32">
+    <Orbs variant="duo" />
+    <div class="container-site relative">
+      <h1 class="font-display text-display text-white">Parliamone.</h1>
+
+      <div class="mt-16 grid grid-cols-1 gap-16 md:grid-cols-12">
+        <!-- form -->
+        <form
+          class="md:col-span-7"
+          action={FORMSPREE_ENDPOINT}
+          method="POST"
+          data-contact-form
+        >
+          <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <div class="flex flex-col">
+              <label for="nome" class="overline mb-3 text-taupe">Nome</label>
+              <input
+                id="nome"
+                name="nome"
+                type="text"
+                required
+                class="border-b border-sage/40 bg-transparent pb-3 text-white outline-none transition-colors focus:border-cyan"
+              />
+            </div>
+            <div class="flex flex-col">
+              <label for="email" class="overline mb-3 text-taupe">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                class="border-b border-sage/40 bg-transparent pb-3 text-white outline-none transition-colors focus:border-cyan"
+              />
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col">
+            <label for="oggetto" class="overline mb-3 text-taupe">Oggetto</label>
+            <input
+              id="oggetto"
+              name="oggetto"
+              type="text"
+              class="border-b border-sage/40 bg-transparent pb-3 text-white outline-none transition-colors focus:border-cyan"
+            />
+          </div>
+
+          <div class="mt-8 flex flex-col">
+            <label for="messaggio" class="overline mb-3 text-taupe">Messaggio</label>
+            <textarea
+              id="messaggio"
+              name="messaggio"
+              rows="5"
+              required
+              class="resize-none border-b border-sage/40 bg-transparent pb-3 text-white outline-none transition-colors focus:border-cyan"
+            ></textarea>
+          </div>
+
+          <p class="mt-8 flex items-start gap-3 text-sm text-taupe">
+            <input
+              id="privacy"
+              name="privacy"
+              type="checkbox"
+              required
+              class="mt-1 accent-sage"
+            />
+            <label for="privacy">
+              Ho letto e accetto la
+              <a href="/privacy" class="text-sage underline underline-offset-4">
+                privacy policy
+              </a>.
+            </label>
+          </p>
+
+          <button
+            type="submit"
+            class="overline mt-10 border border-white bg-white px-8 py-4 text-navy transition-colors duration-500 hover:bg-sage hover:border-sage"
+          >
+            Invia messaggio
+          </button>
+
+          <p data-form-status class="mt-6 hidden text-sm"></p>
+        </form>
+
+        <!-- dati -->
+        <aside class="md:col-span-4 md:col-start-9">
+          <div class="space-y-10">
+            <div>
+              <p class="overline mb-3 text-taupe">Studio</p>
+              <address class="not-italic leading-relaxed text-white/90">
+                {site.address.street}<br />
+                {site.address.zip} {site.address.city}
+              </address>
+            </div>
+            <div>
+              <p class="overline mb-3 text-taupe">Telefono</p>
+              <a href={`tel:${site.phoneHref}`} class="text-white/90 hover:text-sage">
+                {site.phone}
+              </a>
+            </div>
+            <div>
+              <p class="overline mb-3 text-taupe">Email</p>
+              <a href={`mailto:${site.email}`} class="text-sage underline underline-offset-4">
+                {site.email}
+              </a>
+            </div>
+            <div>
+              <p class="overline mb-3 text-taupe">Social</p>
+              <a
+                href={site.instagram.url}
+                target="_blank"
+                rel="noopener"
+                class="text-white/90 hover:text-sage"
+              >
+                {site.instagram.handle}
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-charcoal">
+    <iframe
+      title="Mappa — Casettastudio, Verona"
+      src={`https://www.google.com/maps?q=${site.mapsQuery}&output=embed`}
+      width="100%"
+      height="440"
+      style="border:0; display:block; filter: grayscale(1) invert(0.9) contrast(0.9);"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const status = document.querySelector<HTMLParagraphElement>("[data-form-status]");
+
+  form?.addEventListener("submit", async (e) => {
+    if (!form.action.includes("REPLACE_WITH_REAL_ID")) {
+      // endpoint reale: lascia il submit nativo verso Formspree
+      return;
+    }
+    // endpoint non ancora configurato: evita invii a vuoto
+    e.preventDefault();
+    if (status) {
+      status.textContent =
+        "Form non ancora collegato — configurare l'endpoint Formspree prima del deploy.";
+      status.classList.remove("hidden");
+      status.classList.add("text-beige");
+    }
+  });
+</script>

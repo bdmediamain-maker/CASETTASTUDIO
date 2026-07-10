@@ -1,0 +1,191 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Orbs from "@/components/Orbs.astro";
+import Figure from "@/components/Figure.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import CapabilitiesList from "@/components/CapabilitiesList.astro";
+import ArrowLink from "@/components/ArrowLink.astro";
+import { capabilities } from "@/data/services";
+import { homeFeatured, projectsByOrder } from "@/data/projects";
+import { getProjectMedia } from "@/lib/assets";
+import { site } from "@/data/site";
+
+// griglia home: flagship curati, fallback ai primi progetti se i flag mancano
+const selected = homeFeatured.length >= 4 ? homeFeatured : projectsByOrder.slice(0, 6);
+
+// spotlight featured asimmetrico: casA2 "il verde in una stanza"
+const spotlight =
+  projectsByOrder.find((p) => p.slug === "casa-a2") ?? projectsByOrder[0];
+const spotlightMedia = getProjectMedia(spotlight.slug);
+
+// manifesto: nessuna foto studio dedicata negli asset → foto progetto atmosferica
+// (brief §4.1 ②: usare una foto progetto se manca la foto studio)
+const manifestoMedia = getProjectMedia("casa-la");
+const studioImg = manifestoMedia.intro ?? manifestoMedia.gallery[0];
+---
+
+<BaseLayout
+  title="Studio di architettura e interior design a Verona"
+  description={site.description}
+>
+  <!-- ① HERO -->
+  <section
+    class="relative flex h-svh min-h-[560px] flex-col overflow-hidden bg-navy"
+  >
+    <Orbs variant="hero" />
+    <div
+      class="container-site relative flex flex-1 flex-col justify-between pt-28 pb-10"
+    >
+      <p class="overline text-taupe">
+        Architettura · Ingegneria · Interior — Verona
+      </p>
+
+      <h1 class="font-display text-hero text-white">
+        <span class="block reveal">In ogni progetto,</span>
+        <span class="block text-outline reveal">casa.</span>
+      </h1>
+
+      <p class="overline max-w-xs leading-relaxed text-taupe">
+        Studio di architettura e ingegneria a Verona. Dal sogno alla consegna
+        delle chiavi.
+      </p>
+    </div>
+  </section>
+
+  <!-- ② MANIFESTO -->
+  <section id="manifesto" class="relative overflow-hidden bg-navy py-24 md:py-40">
+    <div class="container-site grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-6 md:col-start-1">
+        <div class="relative">
+          <div
+            class="absolute -left-6 -top-6 -z-0 h-full w-full bg-cyan/20"
+            aria-hidden="true"
+          ></div>
+          <Figure
+            src={studioImg}
+            alt="Lo studio Casettastudio a Verona"
+            ratio="4/5"
+            duotone
+            class="reveal relative z-10"
+            placeholderLabel="foto studio"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-center md:col-span-5 md:col-start-8">
+        <p class="overline mb-6 font-display text-sage">Lo studio</p>
+        <h2 class="font-display text-5xl text-white md:text-7xl reveal">
+          Pensatori liberi, idealisti — a caffeina.
+        </h2>
+        <p class="mt-8 text-lg leading-relaxed text-taupe reveal">
+          Siamo un team di architetti e ingegneri uniti dall'obiettivo di
+          ricercare, attraverso l'architettura, alcuni tra i principali bisogni
+          dell'uomo: felicità, qualità della vita, accoglienza, salute e
+          benessere. Sono valori che mettiamo in ogni progetto e che, visitando
+          lo studio, respirerete insieme a un intenso aroma di caffè.
+        </p>
+        <div class="mt-10 reveal">
+          <ArrowLink href="/studio" label="Scopri lo studio" theme="dark" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ SERVIZI / CAPABILITIES -->
+  <section class="bg-gray-50 py-24 text-navy md:py-40">
+    <div class="container-site grid grid-cols-1 gap-16 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="overline mb-8 text-taupe">Servizi</p>
+        <CapabilitiesList items={capabilities} />
+      </div>
+      <div class="flex flex-col justify-center md:col-span-7 md:col-start-6">
+        <h2
+          class="text-4xl font-light leading-tight md:text-6xl reveal"
+          style="font-family: var(--font-body);"
+        >
+          Dal <em class="italic text-taupe">sogno</em> alla
+          <em class="italic text-taupe">consegna delle chiavi</em>.
+        </h2>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-navy/70 reveal">
+          Progettazione architettonica e strutturale, interior e retail design,
+          direzione lavori e sicurezza: una regia unica per tutto il percorso
+          edilizio.
+        </p>
+        <div class="mt-10 reveal">
+          <ArrowLink href="/servizi" label="Tutti i servizi" theme="light" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PROGETTI SELEZIONATI -->
+  <section class="bg-white py-24 text-navy md:py-32">
+    <div class="container-site">
+      <h2 class="font-display text-display text-navy reveal">
+        Progetti selezionati
+      </h2>
+      <div class="mt-16 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+        {
+          selected.map((project, i) => {
+            const variant = (["zoom", "pan", "reveal"] as const)[i % 3];
+            return (
+              <ProjectCard
+                project={project}
+                offset={i % 2 === 1}
+                eager={i < 2}
+                hover={variant}
+              />
+            );
+          })
+        }
+      </div>
+      <div class="mt-20 flex justify-center">
+        <ArrowLink href="/progetti" label="Tutti i progetti" theme="light" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ PROGETTO IN EVIDENZA (featured asimmetrico) -->
+  <section class="relative overflow-hidden bg-navy py-24 md:py-40">
+    <Orbs variant="soft" />
+    <div class="container-site grid grid-cols-1 items-center gap-12 md:grid-cols-12">
+      <div class="md:col-span-6">
+        <div class="relative">
+          <div
+            class="absolute -left-6 -top-6 h-full w-full bg-cyan/20"
+            aria-hidden="true"
+          ></div>
+          <Figure
+            src={spotlightMedia.intro ?? spotlightMedia.gallery[0]}
+            alt={`${spotlight.title} — progetto in evidenza`}
+            ratio="4/5"
+            duotone
+            class="relative z-10 reveal"
+            placeholderLabel={spotlight.title}
+          />
+        </div>
+      </div>
+      <div class="flex flex-col justify-center md:col-span-5 md:col-start-8">
+        <p class="overline mb-6 font-display text-sage">In evidenza</p>
+        {spotlight.subtitle && (
+          <p class="overline mb-3 text-taupe">{spotlight.subtitle}</p>
+        )}
+        <h2 class="font-display text-5xl text-white md:text-7xl reveal">
+          {spotlight.title}
+        </h2>
+        {spotlight.body && (
+          <p class="mt-8 text-lg leading-relaxed text-taupe reveal">
+            {spotlight.body}
+          </p>
+        )}
+        <div class="mt-10 reveal">
+          <ArrowLink
+            href={`/progetti/${spotlight.slug}`}
+            label="Vedi il progetto"
+            theme="dark"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

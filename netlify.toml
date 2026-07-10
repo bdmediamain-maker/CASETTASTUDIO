@@ -1,0 +1,197 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--include=dev"
+
+# Deploy Preview / Branch deploy: no-index per prevenire indicizzazione
+[context.deploy-preview.environment]
+  ROBOTS = "noindex"
+
+[context.branch-deploy.environment]
+  ROBOTS = "noindex"
+
+# ---------------------------------------------------------------------------
+# HEADERS — cache immutable asset con hash, security, HTML no-cache
+# ---------------------------------------------------------------------------
+
+# Asset Astro (hash nel nome → immutable 1 anno)
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Immagini statiche di public/ (og, favicon)
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.avif"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# HTML: niente cache disco, sempre revalidate (deploy istantanei)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Security headers su tutte le risposte
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# ---------------------------------------------------------------------------
+# 301 — migrazione slug legacy Jimdo → nuovi slug SEO (brief §8)
+# ---------------------------------------------------------------------------
+
+# Categorie legacy → filtro /progetti
+[[redirects]]
+  from = "/living-1/*"
+  to = "/progetti?cat=vita"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/working/*"
+  to = "/progetti?cat=lavoro"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entertainment/*"
+  to = "/progetti?cat=svago"
+  status = 301
+  force = true
+
+# Landing progetti legacy
+[[redirects]]
+  from = "/progetti-1"
+  to = "/progetti"
+  status = 301
+  force = true
+
+# Schede progetto legacy /progetti-1/{slug-vecchio}/ → nuovo slug
+[[redirects]]
+  from = "/progetti-1/casa-b/*"
+  to = "/progetti/casa-in-crescita"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/progetti-1/hm/*"
+  to = "/progetti/shop-store-megastore"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/progetti-1/gents-apartment/*"
+  to = "/progetti/casa-del-gentiluomo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/progetti-1/blue-eyes-apartment/*"
+  to = "/progetti/casa-occhi-blu"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/progetti-1/casa2/*"
+  to = "/progetti/casa-a2"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/progetti-1/casa1/*"
+  to = "/progetti/casa-a1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/progetti-1/casa-m/*"
+  to = "/progetti/casa-marchetto"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/progetti-1/calzedonia-office/*"
+  to = "/progetti/calzedonia-office-moscow"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/progetti-1/toelettatura/*"
+  to = "/progetti/toelettatura-deltaplano"
+  status = 301
+  force = true
+
+# Le schede il cui slug legacy coincide col nuovo passano dal catch-all sotto.
+# Catch-all: qualunque /progetti-1/{slug}/ non mappato sopra → stesso slug sotto /progetti
+[[redirects]]
+  from = "/progetti-1/*"
+  to = "/progetti/:splat"
+  status = 301
+  force = true
+
+# Pagine rimosse (blog fermo 2020, pagina caffè orfana) → home/studio
+[[redirects]]
+  from = "/blog/*"
+  to = "/studio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/2020/*"
+  to = "/studio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/2019/*"
+  to = "/studio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/2017/*"
+  to = "/studio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/buono-per-un-caffè/*"
+  to = "/"
+  status = 301
+  force = true
+
+# Chi siamo legacy → studio
+[[redirects]]
+  from = "/chi-siamo-1/*"
+  to = "/studio"
+  status = 301
+  force = true

@@ -1,0 +1,82 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CapabilitiesList from "@/components/CapabilitiesList.astro";
+import ArrowLink from "@/components/ArrowLink.astro";
+import Orbs from "@/components/Orbs.astro";
+import { serviceGroups, servicesIntro } from "@/data/services";
+---
+
+<BaseLayout
+  title="Servizi"
+  description="Progettazione architettonica e strutturale, direzione lavori, interior e retail design, sicurezza in cantiere e consulenza tecnica. Casettastudio accompagna privati e imprese dal sogno alla consegna delle chiavi."
+>
+  <!-- hero -->
+  <section class="relative overflow-hidden bg-navy pt-40 pb-16">
+    <Orbs variant="soft" />
+    <div class="container-site relative">
+      <p class="overline mb-6 text-taupe">{servicesIntro.overline}</p>
+      <h1 class="font-display text-display text-white">Servizi</h1>
+      <p class="mt-10 max-w-2xl text-lg leading-relaxed text-taupe reveal">
+        {servicesIntro.body}
+      </p>
+    </div>
+  </section>
+
+  <!-- famiglie alternate dark/light -->
+  {
+    serviceGroups.map((group, i) => {
+      const dark = i % 2 === 0;
+      return (
+        <section
+          class:list={[
+            "py-24 md:py-32",
+            dark ? "bg-navy text-white" : "bg-gray-50 text-navy",
+          ]}
+        >
+          <div class="container-site grid grid-cols-1 gap-16 md:grid-cols-12">
+            <div class="md:col-span-5">
+              <p
+                class:list={[
+                  "overline mb-6",
+                  dark ? "text-sage" : "text-taupe",
+                ]}
+              >
+                {group.label}
+              </p>
+              <h2
+                class="text-4xl font-light leading-tight md:text-6xl reveal"
+                style="font-family: var(--font-body);"
+              >
+                {group.heading}{" "}
+                <em class="italic text-taupe">{group.headingAccent}</em>
+              </h2>
+              <p
+                class:list={[
+                  "mt-6 max-w-md text-lg leading-relaxed reveal",
+                  dark ? "text-taupe" : "text-navy/70",
+                ]}
+              >
+                {group.intro}
+              </p>
+            </div>
+            <div class="md:col-span-6 md:col-start-7">
+              <CapabilitiesList items={group.items} />
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <!-- CTA finale -->
+  <section class="bg-navy py-24 text-center md:py-32">
+    <div class="container-site flex flex-col items-center">
+      <h2 class="font-display text-5xl text-white md:text-7xl reveal">
+        Un progetto in mente?
+      </h2>
+      <div class="mt-10 reveal">
+        <ArrowLink href="/contatti" label="Parliamone" theme="dark" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArrowLink from "@/components/ArrowLink.astro";
+---
+
+<BaseLayout title="Pagina non trovata" noindex>
+  <section class="flex min-h-svh flex-col items-center justify-center bg-navy text-center">
+    <div class="container-site">
+      <p class="font-display text-hero text-outline">404</p>
+      <p class="mt-6 text-lg text-taupe">
+        Questa pagina non esiste. Ma la casetta è sempre aperta.
+      </p>
+      <div class="mt-10 flex justify-center">
+        <ArrowLink href="/" label="Torna alla home" theme="dark" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import CapabilitiesList from "@/components/CapabilitiesList.astro";
+import Orbs from "@/components/Orbs.astro";
+import { team, values } from "@/data/team";
+import { site } from "@/data/site";
+import { getTeamPortrait } from "@/lib/assets";
+
+const portraits = team.map((m) => ({ member: m, img: getTeamPortrait(m.slug) }));
+---
+
+<BaseLayout
+  title="Studio"
+  description="Casettastudio è un team di architetti e ingegneri a Verona: pensatori liberi e idealisti, uniti dalla ricerca di felicità, accoglienza e benessere in ogni progetto."
+>
+  <!-- hero manifesto -->
+  <section class="relative overflow-hidden bg-navy pt-40 pb-16">
+    <Orbs variant="hero" />
+    <div class="container-site relative">
+      <h1 class="font-display text-display text-white">Lo studio</h1>
+      <p class="mt-10 max-w-3xl text-xl leading-relaxed text-taupe reveal md:text-2xl">
+        Siamo un team di architetti e ingegneri, pensatori liberi e irriducibili
+        idealisti, con la propensione innata a perseguire obiettivi e sogni
+        irrorandoli con litri di caffè. Casettastudio ha sede a Verona e si
+        occupa di progettazione architettonica, strutturale e direzione lavori
+        nel settore residenziale, direzionale e commerciale.
+      </p>
+    </div>
+  </section>
+
+  <!-- team -->
+  <section class="bg-white py-24 text-navy md:py-32">
+    <div class="container-site">
+      <p class="overline mb-12 text-taupe">Il team · {team.length}</p>
+      <div
+        class="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3"
+        data-reveal-group
+      >
+        {
+          portraits.map(({ member, img }) => (
+            <article class="reveal-item group transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2">
+              <div
+                class="relative overflow-hidden bg-gray-50"
+                style="aspect-ratio:3/4;"
+              >
+                {img ? (
+                  <Image
+                    src={img}
+                    alt={member.name}
+                    widths={[300, 480, 640]}
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    loading="lazy"
+                    class="h-full w-full object-cover grayscale transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:grayscale-0"
+                  />
+                ) : (
+                  <div class="flex h-full w-full items-center justify-center border border-navy/10">
+                    <span class="overline text-taupe">ritratto</span>
+                  </div>
+                )}
+                {/* velo sage che sale dal basso su hover */}
+                <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-sage transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] scale-x-0 origin-left group-hover:scale-x-100" />
+              </div>
+              <h2 class="mt-5 font-display text-2xl text-navy transition-transform duration-500 group-hover:translate-x-1">
+                {member.name}
+              </h2>
+              <p class="overline mt-1 text-taupe transition-colors duration-500 group-hover:text-navy">
+                {member.role}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-navy/70">{member.bio}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- valori -->
+  <section class="bg-navy py-24 text-white md:py-32">
+    <div class="container-site grid grid-cols-1 gap-16 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="overline text-sage">Valori</p>
+      </div>
+      <div class="md:col-span-7 md:col-start-6">
+        <CapabilitiesList items={values} />
+      </div>
+    </div>
+  </section>
+
+  <!-- chiusura + mappa -->
+  <section class="bg-charcoal py-24 text-white md:py-32">
+    <div class="container-site">
+      <h2 class="font-display text-4xl text-white md:text-6xl reveal">
+        Ti aspettiamo alla casetta.
+      </h2>
+      <p class="mt-6 text-lg text-taupe">
+        {site.address.street} · {site.address.zip} {site.address.city}
+      </p>
+      <div class="mt-10 overflow-hidden border border-white/10">
+        <iframe
+          title="Mappa — Casettastudio, Verona"
+          src={`https://www.google.com/maps?q=${site.mapsQuery}&output=embed`}
+          width="100%"
+          height="420"
+          style="border:0; filter: grayscale(1) invert(0.9) contrast(0.9);"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
